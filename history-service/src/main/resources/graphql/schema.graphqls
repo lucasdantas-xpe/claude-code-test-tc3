@@ -1,0 +1,44 @@
+type Query {
+    # Buscar histórico de consultas de um paciente
+    patientHistory(patientId: ID!): [AppointmentHistory]
+
+    # Buscar histórico de consultas de um médico
+    doctorHistory(doctorId: ID!): [AppointmentHistory]
+
+    # Buscar consultas futuras de um paciente
+    upcomingAppointments(patientId: ID!): [AppointmentHistory]
+
+    # Buscar todas as consultas
+    allAppointments: [AppointmentHistory]
+
+    # Buscar consultas por status
+    appointmentsByStatus(status: AppointmentStatus!): [AppointmentHistory]
+
+    # Buscar histórico de uma consulta específica (todas as alterações)
+    appointmentHistory(appointmentId: ID!): [AppointmentHistory]
+}
+
+type AppointmentHistory {
+    id: ID!
+    appointmentId: ID!
+    patientId: ID!
+    patientName: String!
+    patientEmail: String!
+    doctorId: ID!
+    doctorName: String!
+    dateTime: String!
+    status: AppointmentStatus!
+    observacoes: String
+    diagnostico: String
+    prescricao: String
+    eventType: String!
+    recordedAt: String!
+}
+
+enum AppointmentStatus {
+    AGENDADA
+    CONFIRMADA
+    REALIZADA
+    CANCELADA
+    FALTOU
+}
